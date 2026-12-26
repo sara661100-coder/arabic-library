@@ -107,7 +107,18 @@ h3{margin-top:7px}footer{margin-top:30px}.info p{font-size:1.1rem}
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
-const first='/lessons/fiil-al-amr.html',published='https://sara-fiil-al-amr.sara660.chatgpt.site/';
+const lessons={
+ '/lessons/fiil-al-amr.html':{
+   title:'بِنَاءُ فِعْلِ الْأَمْرِ',cover:'اُكْتُبْ',
+   description:'تعرّف علامات بناء فعل الأمر، ثم طبّق ما تعلّمته واختبر نفسك.',
+   live:'https://sara-fiil-al-amr.sara660.chatgpt.site/'
+ },
+ '/lessons/bookshop-speaking.html':{
+   title:'فِي الْمَكْتَبَةِ',cover:'بِكَمْ؟',
+   description:'التسوّق · المحادثة في الحوار الأول. تبادلي الأدوار واحكي قصّة من اختيارك.',
+   live:'https://sara-bookshop-73.sara660.chatgpt.site/preview/'
+ }
+};
 const types={html:'درس تفاعلي',htm:'درس تفاعلي',pdf:'ملف PDF',mp4:'فيديو',webm:'فيديو',mp3:'صوت',wav:'صوت',m4a:'صوت',jpg:'صورة',jpeg:'صورة',png:'صورة',webp:'صورة',pptx:'عرض تقديمي',docx:'مستند',zip:'ملف مضغوط'};
 const root=new URL('./',location.href),local=location.protocol==='file:';
 let items=[],timer;
@@ -128,9 +139,9 @@ function setFiles(paths){
   if(typeof path!=='string'||!path.startsWith('/lessons/')||path.split('/').includes('..'))continue;
   const name=path.split('/').pop(),ext=name.split('.').pop().toLowerCase();
   if(!Object.hasOwn(types,ext))continue;
-  const title=path===first?'بِنَاءُ فِعْلِ الْأَمْرِ':name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim()||name;
+  const title=lessons[path]?.title || name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim()||name;
   const url=new URL(path.slice(1).split('/').map(encodeURIComponent).join('/'),root).href;
-  items.push({title,path,url,kind:types[ext],ext,desc:path===first?'تعرّف علامات بناء فعل الأمر، ثم طبّق ما تعلّمته واختبر نفسك.':''})
+  items.push({title,path,url,kind:types[ext],ext,desc:lessons[path]?.description || ''})
  }
  items.sort((a,b)=>a.title.localeCompare(b.title,'ar'));
  $('#type').length=1;
@@ -144,20 +155,20 @@ function render(){
  $('#count').textContent=filtered.length.toLocaleString('ar-EG')+' من '+items.length.toLocaleString('ar-EG');
  for(const item of filtered){
   const node=$('#card').content.cloneNode(true),find=s=>node.querySelector(s);
-  find('.cover b').textContent=item.path===first?'اُكْتُبْ':item.title.match(/[ء-يA-Za-z0-9]/u)?.[0]||'ع';
+  find('.cover b').textContent=lessons[item.path]?.cover || item.title.match(/[ء-يA-Za-z0-9]/u)?.[0]||'ع';
   find('.tag').textContent=item.kind;
   find('h3 a').textContent=item.title;find('h3 a').href=find('.open').href=item.url;
   find('p').textContent=item.desc;find('p').hidden=!item.desc;
   find('.open span').textContent=['html','htm'].includes(item.ext)?'افتح الدرس':['pptx','docx','zip'].includes(item.ext)?'تحميل الملف':'افتح الملف';
   find('button').setAttribute('aria-label','نسخ رابط '+item.title);
-  find('button').onclick=()=>copy(local?(item.path===first?published:null):item.url);
+  find('button').onclick=()=>copy(local?lessons[item.path]?.live:item.url);
   $('#list').append(node)
  }
 }
 $('#q').oninput=render;$('#type').onchange=render;$('#reset').onclick=()=>{$('#q').value=$('#type').value='';render();$('#q').focus()};
 function note(s){$('#state').hidden=false;$('#state').textContent=s}
 async function loadCatalog(){
- if(local){setFiles([first]);note('معاينة محلية للمكتبة. يتفعّل رفع المواد ومشاركة المكتبة بعد النشر.');return}
+ if(local){setFiles(Object.keys(lessons));note('معاينة محلية للمكتبة. يتفعّل رفع المواد ومشاركة المكتبة بعد النشر.');return}
  try{
   const res=await fetch('catalog.json',{cache:'no-cache'});
   if(!res.ok)throw Error();
@@ -169,7 +180,7 @@ async function loadCatalog(){
   if(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(repo)){
     $('#upload').href=repo.replace(/\/$/,'')+'/upload/main/lessons';$('#upload').hidden=false
   }
- }catch{setFiles([first]);note('تعذّر تحديث قائمة المواد. أعد تحميل الصفحة للمحاولة مرة أخرى.')}
+ }catch{setFiles(Object.keys(lessons));note('تعذّر تحديث قائمة المواد. أعد تحميل الصفحة للمحاولة مرة أخرى.')}
 }
 loadCatalog();
 </script>
