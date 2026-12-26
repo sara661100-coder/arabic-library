@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#104f4c">
+<title>مكتبة العربية | أ. سارة صابر</title>
+<meta name="description" content="دروس وتدريبات تفاعلية في اللغة العربية للناطقين بغيرها من إعداد أ. سارة صابر.">
+<style>
+@font-face{font-family:Nas;src:url(assets/NaskhE400.woff2);font-display:swap}
+@font-face{font-family:Nas;src:url(assets/NaskhE700.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:San;src:url(assets/SansE700.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#153e3b;--teal:#10625b;--line:#dadfd5;--grey:#546963;--paper:#faf9f3}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.28rem/1.65 Nas,serif}
+.frame{width:min(1090px,90%);margin:auto}
+header,footer,.tools,.row,.brand,.actions,.tag,.heading,.copy,.open{display:flex;align-items:center;gap:12px}
+header,footer,.tools,.heading{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:bold;font-size:1.53rem}
+.brand b{background:var(--ink);color:#fff4d6;border-radius:50% 50% 14% 14%;width:44px;height:49px;text-align:center;line-height:1.5;font-size:1.9rem}
+a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button,a,input,select{font:700 1rem/1.55 San,Arial,sans-serif}
+button,.open,select,input{border-radius:13px;border:1px solid #cdd9d3;background:#fff;padding:12px 18px;color:var(--ink);min-height:48px}
+button:hover,.open:hover{box-shadow:0 3px 10px #092f2c12;border-color:var(--teal)}
+:focus-visible{outline:3px solid #bf7524;outline-offset:4px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.intro{padding:45px 0 36px;text-align:center}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3rem,6vw,4.65rem);line-height:1.4;letter-spacing:0;color:var(--ink)}
+h1 span{color:var(--teal)}
+.intro p{font-size:clamp(1.15rem,2.7vw,1.5rem);color:var(--grey)}
+.tools{max-width:760px;margin:25px auto 0}
+label{position:relative;flex:1;display:flex;align-items:center}
+label svg{position:absolute;right:18px;color:var(--grey)}
+input{width:100%;padding-right:51px;min-width:0;font:1.23rem Nas;line-height:1.4}
+select{cursor:pointer;min-height:54px;padding-inline:14px}
+.heading{margin:8px 0 16px}
+h2{font-size:1.7rem}
+#count,.tag,footer a,.note{font:700 .925rem San,Arial;color:var(--grey)}
+article{border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;gap:30px;align-items:stretch;background:white;box-shadow:0 6px 24px #233b3510;margin-bottom:18px}
+.cover{background:linear-gradient(110deg,#22756b,#084d49 88%);border-radius:9px 15px 15px 9px;min-height:205px;flex:0 0 225px;display:grid;place-items:center;position:relative;overflow:hidden;color:#fff0c7;box-shadow:inset -9px 0 0 #002f3033,inset -11px 0 0 #f6d19055}
+.cover:before,.cover:after{content:'';position:absolute;border:1px solid #f7d89496;border-radius:50% 50% 5% 5%;inset:19px 36px -7px 30px}
+.cover:after{inset:25px 42px -10px 36px}
+.cover b{font-size:4.1rem;line-height:1.65;transform:translateY(4px)}
+article:nth-child(3n+2) .cover{background:linear-gradient(120deg,#54789e,#254667)}
+article:nth-child(3n) .cover{background:linear-gradient(120deg,#b8694d,#8b432d)}
+.info{flex:1;min-width:0;padding:12px 0 12px 14px;display:flex;align-items:flex-start;flex-direction:column;justify-content:center}
+.tag{background:#e4f3ea;color:#165c51;padding:5px 13px;border-radius:18px;font-size:.86rem}
+h3{font-size:clamp(1.75rem,4vw,2.45rem);line-height:1.5;margin:10px 0 2px;overflow-wrap:anywhere}
+h3 a{font:inherit}
+.info p{color:var(--grey);font-size:1.18rem}
+.actions{margin-top:18px;flex-wrap:wrap}
+.open,.copy{justify-content:center}
+.open{background:var(--teal);color:white;border-color:var(--teal);padding-inline:25px}
+.open:hover{background:var(--ink)}
+footer{border-top:1px solid var(--line);margin:45px 0 22px;padding-top:18px;color:var(--grey);flex-wrap:wrap;font-size:1.04rem}
+footer a{text-decoration:underline;text-underline-offset:5px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 24px;border-radius:16px;text-align:center;max-width:92%;width:max-content;box-shadow:0 3px 18px #0002;z-index:3}
+#empty{text-align:center;padding:26px 0}
+#empty button{margin-top:14px}
+.note{margin:15px 0;text-align:center;line-height:1.9}
+[hidden]{display:none!important}
+@media(max-width:700px){
+header{padding:16px 0}.brand{font-size:1.25rem;gap:8px}.brand b{width:34px;height:40px;font-size:1.6rem}
+header button{padding:9px;font-size:.88rem;gap:6px!important}
+.intro{padding:30px 0 18px}.tools{gap:8px;margin-top:18px}
+.tools input{padding:10px 34px 10px 6px;font-size:1.08rem;min-height:50px}
+label svg{right:10px;width:18px}select{font-size:.87rem;max-width:43%;padding:9px 5px;min-height:50px}
+article{display:block;padding:12px}.cover{min-height:124px}.cover:before{inset:12px calc(50% - 70px) -10px}.cover:after{inset:17px calc(50% - 65px) -10px}.cover b{font-size:3.3rem}
+.info{padding:15px 5px 5px}.actions{width:100%;gap:8px}.actions>*{flex:1;padding-inline:5px;font-size:.94rem;gap:6px}
+h3{margin-top:7px}footer{margin-top:30px}.info p{font-size:1.1rem}
+}
+@media(max-width:365px){.brand b,.actions svg{display:none}.tools{flex-direction:column;align-items:stretch}select{max-width:none}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+</defs></svg>
+<div class="frame">
+<header><div class="brand"><b aria-hidden="true">س</b>أ. سارة صابر</div><button class="copy" id="all"><svg aria-hidden="true"><use href="#link"/></svg>مشاركة المكتبة</button></header>
+<main>
+<section class="intro">
+<h1>مَكْتَبَةُ <span>الْعَرَبِيَّةِ</span></h1>
+<p>دروس وتدريبات للناطقين بغير العربية</p>
+<div class="tools">
+<label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" aria-label="البحث في المكتبة" type="search" placeholder="ابحث عن درس…" autocomplete="off"></label>
+<select id="type" aria-label="نوع المادة"><option value="">كل المواد</option></select>
+</div>
+</section>
+<section aria-labelledby="materials"><div class="heading"><h2 id="materials">موادّ المكتبة</h2><span id="count" aria-live="polite"></span></div>
+<div id="list"></div>
+<div id="empty" hidden><p>لم نجد مادة مطابقة لبحثك.</p><button id="reset">عرض كل المواد</button></div>
+<p id="state" class="note" hidden></p>
+</section>
+</main>
+<footer><span>إعداد أ. سارة صابر</span><a hidden id="upload" rel="noopener" target="_blank">رفع مادة عبر GitHub</a></footer>
+</div>
+<template id="card"><article>
+<div class="cover" aria-hidden="true"><b></b></div>
+<div class="info"><span class="tag"></span><h3><a dir="auto"></a></h3><p></p>
+<div class="actions"><a class="open"><svg aria-hidden="true"><use href="#book"/></svg><span></span></a><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg>نسخ الرابط</button></div></div>
+</article></template>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const first='/lessons/fiil-al-amr.html',published='https://sara-fiil-al-amr.sara660.chatgpt.site/';
+const types={html:'درس تفاعلي',htm:'درس تفاعلي',pdf:'ملف PDF',mp4:'فيديو',webm:'فيديو',mp3:'صوت',wav:'صوت',m4a:'صوت',jpg:'صورة',jpeg:'صورة',png:'صورة',webp:'صورة',pptx:'عرض تقديمي',docx:'مستند',zip:'ملف مضغوط'};
+const root=new URL('./',location.href),local=location.protocol==='file:';
+let items=[],timer;
+function notify(t){clearTimeout(timer);$('#toast').textContent=t;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3200)}
+async function copy(url){
+ if(!url){notify('يتاح رابط المكتبة بعد نشرها على GitHub Pages.');return}
+ try{await navigator.clipboard.writeText(url);notify('تمّ نسخ الرابط.')}catch{window.prompt('انسخ الرابط',url)}
+}
+$('#all').onclick=async()=>{
+ if(local)return copy(null);
+ if(navigator.share){try{await navigator.share({title:document.title,url:root.href});return}catch(e){if(e.name==='AbortError')return}}
+ copy(root.href)
+};
+function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/ى/g,'ي').trim()}
+function setFiles(paths){
+ items=[];
+ for(const path of new Set(paths)){
+  if(typeof path!=='string'||!path.startsWith('/lessons/')||path.split('/').includes('..'))continue;
+  const name=path.split('/').pop(),ext=name.split('.').pop().toLowerCase();
+  if(!Object.hasOwn(types,ext))continue;
+  const title=path===first?'بِنَاءُ فِعْلِ الْأَمْرِ':name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim()||name;
+  const url=new URL(path.slice(1).split('/').map(encodeURIComponent).join('/'),root).href;
+  items.push({title,path,url,kind:types[ext],ext,desc:path===first?'تعرّف علامات بناء فعل الأمر، ثم طبّق ما تعلّمته واختبر نفسك.':''})
+ }
+ items.sort((a,b)=>a.title.localeCompare(b.title,'ar'));
+ $('#type').length=1;
+ for(const k of new Set(items.map(i=>i.kind)))$('#type').add(new Option(k,k));
+ render()
+}
+function render(){
+ const v=normalize($('#q').value),kind=$('#type').value;
+ const filtered=items.filter(i=>(!kind||kind===i.kind)&&normalize(i.title+' '+i.kind+' '+i.desc+' '+i.path).includes(v));
+ $('#list').replaceChildren();$('#empty').hidden=!!filtered.length;
+ $('#count').textContent=filtered.length.toLocaleString('ar-EG')+' من '+items.length.toLocaleString('ar-EG');
+ for(const item of filtered){
+  const node=$('#card').content.cloneNode(true),find=s=>node.querySelector(s);
+  find('.cover b').textContent=item.path===first?'اُكْتُبْ':item.title.match(/[ء-يA-Za-z0-9]/u)?.[0]||'ع';
+  find('.tag').textContent=item.kind;
+  find('h3 a').textContent=item.title;find('h3 a').href=find('.open').href=item.url;
+  find('p').textContent=item.desc;find('p').hidden=!item.desc;
+  find('.open span').textContent=['html','htm'].includes(item.ext)?'افتح الدرس':['pptx','docx','zip'].includes(item.ext)?'تحميل الملف':'افتح الملف';
+  find('button').setAttribute('aria-label','نسخ رابط '+item.title);
+  find('button').onclick=()=>copy(local?(item.path===first?published:null):item.url);
+  $('#list').append(node)
+ }
+}
+$('#q').oninput=render;$('#type').onchange=render;$('#reset').onclick=()=>{$('#q').value=$('#type').value='';render();$('#q').focus()};
+function note(s){$('#state').hidden=false;$('#state').textContent=s}
+async function loadCatalog(){
+ if(local){setFiles([first]);note('معاينة محلية للمكتبة. يتفعّل رفع المواد ومشاركة المكتبة بعد النشر.');return}
+ try{
+  const res=await fetch('catalog.json',{cache:'no-cache'});
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(!Array.isArray(data.files))throw Error();
+  setFiles(data.files);
+  let repo=data.repo||'';
+  if(!repo&&location.hostname.endsWith('.github.io'))repo='https://github.com/'+location.hostname.split('.')[0]+'/'+(location.pathname.split('/')[1]||location.hostname);
+  if(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(repo)){
+    $('#upload').href=repo.replace(/\/$/,'')+'/upload/main/lessons';$('#upload').hidden=false
+  }
+ }catch{setFiles([first]);note('تعذّر تحديث قائمة المواد. أعد تحميل الصفحة للمحاولة مرة أخرى.')}
+}
+loadCatalog();
+</script>
+</body></html>

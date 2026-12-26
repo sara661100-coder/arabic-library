@@ -1,0 +1,17 @@
+---
+layout: null
+---
+{
+  "repo": {{ site.github.repository_url | jsonify }},
+  "files": [
+  {%- assign first_file = true -%}
+  {%- for file in site.static_files -%}
+    {%- assign folder = file.path | slice: 0, 9 -%}
+    {%- if folder == '/lessons/' -%}
+      {%- unless first_file -%},{%- endunless -%}
+      {{ file.path | jsonify }}
+      {%- assign first_file = false -%}
+    {%- endif -%}
+  {%- endfor -%}
+  ]
+}

@@ -1,0 +1,5 @@
+title: مكتبة أ. سارة صابر
+plugins:
+  - jekyll-github-metadata
+exclude:
+  - README.md
